@@ -8,7 +8,7 @@
      mesure en ligne, elle ne l'etait pas tant que la bande restait cachee, donc
      elle aurait ete peinte PENDANT la seconde qui compte. Le `media` reprend le
      seuil du jeu : un telephone ne precharge rien. -->
-
+<link rel="prefetch" as="image" href="fond-jeux.jpg" media="(min-width:1000px) and (min-height:620px) and (pointer:fine)">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    TI POINT TI CROIX — L'SQz
@@ -684,7 +684,8 @@ svg.grille{display:block;width:100%;height:auto;position:relative;touch-action:m
    Chaque côté est donc une BANDE PLEINE HAUTEUR, d'un bord à l'autre de la
    gouttière, remplie par `Fond jeux.png` en `cover` : l'image garde ses
    proportions exactes et c'est la largeur qui se recadre. LA MÊME IMAGE DES
-   DEUX CÔTÉS, c'est elle qui porte les trois affiches.
+   DEUX CÔTÉS, c'est le fond seul, sans aucune
+   affiche, depuis le 26/12/2026 (les affiches y étaient jusque-là).
 
    ⚠️ LE JEU N'EST PAS TOUCHÉ : il garde son fond d'origine, et le filigrane
    le laisse traverser l'image, qui en prend la teinte.
@@ -723,17 +724,16 @@ svg.grille{display:block;width:100%;height:auto;position:relative;touch-action:m
   }
   .flyer__image{
     position:absolute;inset:0;
-    /* ═══ VERSION NEUTRE, demandée par Pierre le 26/12/2026 ═══
-       Plus aucune affiche dans les bandes : les matinées sont closes. La bande
-       garde sa place, son clic et son appel « Je m'inscris », et ne porte plus
-       qu'un aplat d'accent très discret, qui se renforce au survol.
-       L'image reste sur le disque et dans site/ : l'habillage se rallume en
-       remettant les trois lignes d'image, rien d'autre n'a bougé. */
-    background-color:var(--or);
-    opacity:.10;
-    transition:opacity .35s ease;
+    background-image:url("fond-jeux.jpg");
+    background-size:cover;background-repeat:no-repeat;background-position:center;
+    /* 26/12/2026, ordre de Pierre : l'image des bandes est désormais SON FOND
+       SEUL, sans aucune affiche. Le filigrane à 30 % et la désaturation sont
+       retirés : ils étaient là pour calmer les couleurs des flyers, qui n'y
+       sont plus. Le fond s'affiche donc tel qu'il l'a fait. */
+    opacity:1;
+    transition:transform .35s ease;
   }
-  .flyer:hover .flyer__image{opacity:.20}
+  .flyer:hover .flyer__image{transform:scale(1.02)}
   .flyer__appel{
     position:absolute;left:0;right:0;bottom:18px;padding:0 8px;
     font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
