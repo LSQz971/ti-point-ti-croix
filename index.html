@@ -8,7 +8,7 @@
      mesure en ligne, elle ne l'etait pas tant que la bande restait cachee, donc
      elle aurait ete peinte PENDANT la seconde qui compte. Le `media` reprend le
      seuil du jeu : un telephone ne precharge rien. -->
-<link rel="prefetch" as="image" href="fond-jeux.jpg" media="(min-width:1000px) and (min-height:620px) and (pointer:fine)">
+
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    TI POINT TI CROIX — L'SQz
@@ -724,16 +724,13 @@ svg.grille{display:block;width:100%;height:auto;position:relative;touch-action:m
   }
   .flyer__image{
     position:absolute;inset:0;
-    background-image:url("fond-jeux.jpg");
-    background-size:cover;background-repeat:no-repeat;background-position:center;
-    /* 26/12/2026, ordre de Pierre : l'image des bandes est désormais SON FOND
-       SEUL, sans aucune affiche. Le filigrane à 30 % et la désaturation sont
-       retirés : ils étaient là pour calmer les couleurs des flyers, qui n'y
-       sont plus. Le fond s'affiche donc tel qu'il l'a fait. */
-    opacity:1;
-    transition:transform .35s ease;
+    /* 26/12/2026, ordre de Pierre : AUCUNE IMAGE DANS LES BANDES. Elles sont
+       transparentes, et c'est le fond du jeu, le sien, qui continue d'un bord
+       à l'autre de l'écran. Rien n'est ajouté par-dessus. Seul l'appel
+       « Je m'inscris » reste, et toute la bande se clique comme avant. */
+    background:none;
+    transition:opacity .35s ease;
   }
-  .flyer:hover .flyer__image{transform:scale(1.02)}
   .flyer__appel{
     position:absolute;left:0;right:0;bottom:18px;padding:0 8px;
     font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
