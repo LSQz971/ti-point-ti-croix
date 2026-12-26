@@ -8,7 +8,7 @@
      mesure en ligne, elle ne l'etait pas tant que la bande restait cachee, donc
      elle aurait ete peinte PENDANT la seconde qui compte. Le `media` reprend le
      seuil du jeu : un telephone ne precharge rien. -->
-<link rel="prefetch" as="image" href="fond-jeux.jpg" media="(min-width:1000px) and (min-height:620px) and (pointer:fine)">
+
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
    TI POINT TI CROIX — L'SQz
@@ -723,15 +723,17 @@ svg.grille{display:block;width:100%;height:auto;position:relative;touch-action:m
   }
   .flyer__image{
     position:absolute;inset:0;
-    background-image:url("fond-jeux.jpg");
-    background-size:cover;background-repeat:no-repeat;background-position:center;
-    /* EN FILIGRANE : on baisse l'opacité et on casse la saturation, le fond du
-       jeu traverse l'image et elle en prend la teinte. Au survol elle se
-       révèle, ce qui dit au passage qu'elle est vivante. */
-    opacity:.30;filter:saturate(.45);
-    transition:opacity .35s ease, filter .35s ease, transform .35s ease;
+    /* ═══ VERSION NEUTRE, demandée par Pierre le 26/12/2026 ═══
+       Plus aucune affiche dans les bandes : les matinées sont closes. La bande
+       garde sa place, son clic et son appel « Je m'inscris », et ne porte plus
+       qu'un aplat d'accent très discret, qui se renforce au survol.
+       L'image reste sur le disque et dans site/ : l'habillage se rallume en
+       remettant les trois lignes d'image, rien d'autre n'a bougé. */
+    background-color:var(--or);
+    opacity:.10;
+    transition:opacity .35s ease;
   }
-  .flyer:hover .flyer__image{opacity:.62;filter:saturate(.85);transform:scale(1.02)}
+  .flyer:hover .flyer__image{opacity:.20}
   .flyer__appel{
     position:absolute;left:0;right:0;bottom:18px;padding:0 8px;
     font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
